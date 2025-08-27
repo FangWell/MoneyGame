@@ -9,7 +9,7 @@
 
 ## 🎮 在线试玩
 
-[点击这里开始游戏](https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/) *(创建GitHub Pages后更新此链接)*
+[点击这里开始游戏](https://fangwell.github.io/MoneyGame/) *(GitHub Pages部署后可用)*
 
 ## ✨ 特点
 
@@ -47,8 +47,8 @@
 ### 方法一：直接打开
 ```bash
 # 克隆项目
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-cd YOUR_REPO_NAME
+git clone https://github.com/FangWell/MoneyGame.git
+cd MoneyGame
 
 # 直接在浏览器中打开 index.html 文件
 open index.html  # macOS
