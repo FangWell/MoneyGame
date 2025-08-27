@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金钱会说话，而财富会低语</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+    <header>
+        <div class="header-content">
+            <div class="title-group">
+                <h1>财富模拟器</h1>
+                <p class="subtitle">金钱会说话，而财富会低语</p>
+            </div>
+            <div class="money-container">
+                <div class="money-info">
+                    <div class="remaining">
+                        <p>剩余金额</p>
+                        <h2 id="money-remaining">¥100,000,000,000</h2>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="spent">
+                        <p>已花费</p>
+                        <h2 id="money-spent">¥0</h2>
+                    </div>
+                </div>
+                <button id="reset-game" class="reset-button" onclick="window.resetGame(); return false;">重置游戏</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="main-layout">
+            <div class="sidebar">
+                <div class="interest-info fade-in fade-in-delay-1">
+                    <p>每秒利息: <span id="interest-rate">¥0</span></p>
+                    <!-- 利率控制器将通过JavaScript动态添加 -->
+                </div>
+                
+                <div class="info-banner fade-in fade-in-delay-2">
+                    <p>拥有巨额财富？尝试购买下方物品，看看这些钱能买多少东西！</p>
+                </div>
+                
+                <div class="purchase-summary fade-in fade-in-delay-3">
+                    <p>已购买物品: <span id="items-count">0</span> 件</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <p class="progress-text">已花费占总金额的 <span id="progress-percentage">0%</span></p>
+                </div>
+            </div>
+            
+            <div class="content-area">
+
+                <div class="category-filter fade-in fade-in-delay-2">
+                    <button class="category-btn active" data-category="all">全部</button>
+                    <button class="category-btn" data-category="food">食物</button>
+                    <button class="category-btn" data-category="daily">日常用品</button>
+                    <button class="category-btn" data-category="tech">科技产品</button>
+                    <button class="category-btn" data-category="vehicle">交通工具</button>
+                    <button class="category-btn" data-category="luxury">奢侈品</button>
+                    <button class="category-btn" data-category="property">资产投资</button>
+                </div>
+
+                <div class="items-container" id="items-container">
+                    <!-- 商品将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>参考自 <a href="https://neal.fun/spend/" target="_blank">Neal.fun的Spend Money</a> | 中文版 + 利息功能</p>
+        </div>
+    </footer>
+    
+    <button class="back-to-top" id="back-to-top" aria-label="返回顶部">↑</button>
+    
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

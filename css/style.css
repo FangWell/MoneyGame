@@ -1,0 +1,1032 @@
+:root {
+  --primary-color: #0046bd;
+  --header-bg: #fcdf03;
+  --card-bg: #ffffff;
+  --body-bg: #f5f5f5;
+  --text-color: #333333;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --header-height: 80px;
+  --header-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  background-color: var(--body-bg);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 头部样式 */
+header {
+  background-color: var(--header-bg);
+  padding: 0.7rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+  box-shadow: var(--header-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 头部滚动效果 */
+header.header-scrolled {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-content .title-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  margin-bottom: 0.1rem;
+}
+
+header .subtitle {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.7);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.money-container {
+  display: flex;
+  align-items: center;
+}
+
+.money-info {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2rem;
+  background-color: rgba(255, 255, 255, 0.35);
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-right: 1rem;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.divider {
+  height: 40px;
+  width: 2px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.remaining, .spent {
+  text-align: center;
+  padding: 0 0.8rem;
+}
+
+.remaining p, .spent p {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  color: rgba(0, 0, 0, 0.7);
+  font-weight: 500;
+}
+
+.remaining h2, .spent h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.remaining h2 {
+  color: var(--primary-color);
+}
+
+.spent h2 {
+  color: #d32f2f;
+}
+
+/* 主体内容 */
+main {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  margin-top: 130px; /* 为固定头部留出空间 */
+  transition: margin 0.3s ease;
+}
+
+.interest-info {
+  background-color: var(--card-bg);
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.interest-info p {
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.interest-controls {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #eee;
+}
+
+.interest-controls label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+  color: #555;
+}
+
+.interest-controls #interest-rate-value {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.interest-controls input[type="range"] {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* 修改滑块样式 */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #d3d3d3;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+}
+
+input[type=range]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+}
+
+.category-filter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.category-btn {
+  padding: 0.6rem 1.2rem;
+  background-color: #f2f2f2;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #555;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.category-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.category-btn:hover::before {
+  transform: translateX(0);
+}
+
+.category-btn:hover {
+  background-color: #e6e6e6;
+}
+
+.category-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.purchase-summary {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.purchase-summary span {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.items-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  margin: 0 auto;
+  max-width: 1400px;
+}
+
+.item-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(2px);
+  /* 设置固定尺寸 */
+  width: 100%;
+  height: 350px; /* 固定卡片高度 */
+  box-sizing: border-box;
+}
+
+.item-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.item-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2; /* 调整为中间层级，高于图片容器但低于分类标签 */
+  border-radius: 12px;
+}
+
+.item-card:hover::before {
+  opacity: 1;
+}
+
+.item-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.item-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.item-card.highlight {
+  box-shadow: 0 0 15px 5px rgba(0, 70, 189, 0.2);
+  animation: highlight-pulse 2s infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes highlight-pulse {
+  0% { box-shadow: 0 0 15px 5px rgba(0, 70, 189, 0.2); }
+  50% { box-shadow: 0 0 20px 8px rgba(0, 70, 189, 0.4); }
+  100% { box-shadow: 0 0 15px 5px rgba(0, 70, 189, 0.2); }
+}
+
+/* 卡片动画效果 */
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7); }
+  50% { box-shadow: 0 0 0 10px rgba(244, 67, 54, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+}
+
+.pulse-green {
+  animation: pulseGreen 0.7s ease-in-out;
+}
+
+.pulse-red {
+  animation: pulseRed 0.7s ease-in-out;
+}
+
+.category-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.7rem;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 2px 8px;
+  border-radius: 12px;
+  color: #666;
+  font-weight: 500;
+  z-index: 5; /* 增加z-index确保标签在图片容器上方 */
+}
+
+.no-items-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+  color: #666;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+/* 信息横幅和进度条样式 */
+.info-banner {
+  background-color: rgba(255, 220, 0, 0.2);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  border-left: 4px solid var(--header-bg);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.info-banner p {
+  font-size: 1rem;
+  color: #333;
+}
+
+.progress-bar-container {
+  width: 100%;
+  max-width: 600px;
+  height: 10px;
+  background-color: #eee;
+  border-radius: 5px;
+  margin: 1rem auto;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--primary-color);
+  width: 0%;
+  transition: width 1s ease;
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.progress-text span {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* 两栏布局 */
+.main-layout {
+  display: flex;
+  gap: 2rem;
+}
+
+.sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 150px;
+  align-self: flex-start;
+  transition: top 0.3s ease;
+}
+
+.content-area {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+/* 优化利息和信息显示区域 */
+.interest-info {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.info-banner {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.category-filter {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 100%;
+}
+
+/* 更新响应式设计 */
+@media (max-width: 1400px) {
+  .items-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .items-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .sidebar {
+    width: 270px;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    position: static;
+    margin-bottom: 2rem;
+  }
+  
+  .interest-info,
+  .info-banner,
+  .purchase-summary {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .title-group {
+    margin-bottom: 0.5rem;
+    align-items: center;
+  }
+  
+  .money-container {
+    margin-top: 0.5rem;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .money-info {
+    margin-right: 0;
+    margin-bottom: 0.8rem;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  header .subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .reset-button {
+    width: 100%;
+    padding: 0.7rem;
+  }
+  
+  main {
+    margin-top: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .items-container {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .category-filter {
+    overflow-x: auto;
+    justify-content: start;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .category-filter::-webkit-scrollbar {
+    height: 4px;
+  }
+  
+  .category-filter::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+  }
+  
+  .category-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  header h1 {
+    font-size: 1.5rem;
+  }
+  
+  main {
+    margin-top: 200px;
+    padding: 1.5rem 0.8rem;
+  }
+}
+
+/* 页面滚动进度指示器 */
+.scroll-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.05);
+  z-index: 200;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: var(--primary-color);
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+/* 页脚样式 */
+footer {
+  padding: 2rem 1rem;
+  background-color: #f0f0f0;
+  text-align: center;
+  margin-top: 3rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-content p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.footer-content a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
+/* 返回顶部按钮 */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 90;
+  cursor: pointer;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: #003399;
+  transform: translateY(-5px);
+}
+
+.back-to-top:active {
+  transform: translateY(0);
+}
+
+.control-btn {
+  position: relative;
+  overflow: hidden;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f0f0f0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+}
+
+.control-btn:hover {
+  background: #e6e6e6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* 按钮点击波纹效果 */
+.control-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.3s;
+}
+
+.control-btn:active::after {
+  transform: translate(-50%, -50%) scale(2);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* 更明显的加减符号 */
+.control-btn.plus-btn::before {
+  content: '+';
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.control-btn.minus-btn::before {
+  content: '−';
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 禁用状态样式 */
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  background: #f8f8f8;
+}
+
+/* 物品数量的样式增强 */
+.item-quantity {
+  transition: all 0.2s ease;
+}
+
+/* 当物品数量变化时添加更明显的动画效果 */
+@keyframes quantity-change {
+  0% { transform: scale(1); color: inherit; }
+  10% { transform: scale(1.5); color: #ff6b00; }
+  20% { transform: scale(1.4); }
+  60% { color: var(--primary-color); }
+  100% { transform: scale(1); color: var(--primary-color); }
+}
+
+.quantity-change {
+  animation: quantity-change 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: bold;
+  position: relative;
+  z-index: 5;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* 添加高亮效果到已购买的商品 */
+.item-card[data-quantity="0"] {
+  opacity: 0.85;
+}
+
+.item-card[data-quantity="1"] {
+  border-left: 3px solid rgba(76, 175, 80, 0.3);
+}
+
+.item-card[data-quantity="2"] {
+  border-left: 3px solid rgba(76, 175, 80, 0.5);
+}
+
+.item-card[data-quantity="3"] {
+  border-left: 3px solid rgba(76, 175, 80, 0.7);
+}
+
+.item-card[data-quantity="4"], .item-card[data-quantity="5"], 
+.item-card[data-quantity="6"], .item-card[data-quantity="7"],
+.item-card[data-quantity="8"], .item-card[data-quantity="9"] {
+  border-left: 3px solid rgba(76, 175, 80, 0.9);
+}
+
+.item-card[data-quantity="10"], .item-card[data-quantity="11"], 
+.item-card[data-quantity="12"], .item-card[data-quantity="13"],
+.item-card[data-quantity="14"], .item-card[data-quantity="15"] {
+  border-left: 3px solid rgba(33, 150, 243, 0.9);
+}
+
+.item-card[data-quantity="15"] ~ .item-card[data-quantity] {
+  border-left: 3px solid rgba(156, 39, 176, 0.9);
+}
+
+/* 利息回收时间提示 */
+.interest-time-tooltip {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.item-card:hover .interest-time-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+/* 页面加载时的过渡动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.fade-in-delay-1 {
+  animation-delay: 0.2s;
+}
+
+.fade-in-delay-2 {
+  animation-delay: 0.4s;
+}
+
+.fade-in-delay-3 {
+  animation-delay: 0.6s;
+}
+
+.fade-in-delay-4 {
+  animation-delay: 0.8s;
+}
+
+/* 设置固定图片尺寸 */
+.item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* 保持图片比例并确保完整显示 */
+  transition: transform 0.3s ease;
+  border-radius: 8px;
+}
+
+/* 图片容器样式 */
+.image-container {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  background-color: #ffffff; /* 修改为白色背景 */
+  border-radius: 8px; /* 保持圆角一致 */
+  position: relative;
+  box-sizing: border-box;
+  padding: 10px; /* 添加内边距让图片有呼吸空间 */
+  z-index: 1; /* 确保图片容器层级低于分类标签 */
+}
+
+.item-card:hover .item-image {
+  transform: scale(1.08);
+}
+
+/* 悬停时图片容器的效果 */
+.item-card:hover .image-container {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff; /* 保持纯白色 */
+}
+
+/* 等宽数字字体 */
+.money-value {
+  font-variant-numeric: tabular-nums;
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+  letter-spacing: 0.5px;
+  font-family: 'Noto Sans SC', monospace;
+  display: inline-block;
+  min-width: 160px; /* 增加最小宽度以适应更长的数字 */
+  text-align: right;
+  white-space: nowrap; /* 防止数字换行 */
+}
+
+.currency {
+  display: inline-block;
+  margin-right: 3px;
+  font-weight: bold; /* 加粗货币符号 */
+}
+
+/* 增强余额和花费金额的显示 */
+.remaining h2, .spent h2 {
+  height: 28px;  /* 固定高度 */
+  line-height: 28px;
+  width: auto;
+  min-width: 150px; /* 确保有足够宽度避免抖动 */
+}
+
+/* 固定利息显示的宽度 */
+#interest-rate {
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  min-width: 120px;
+  text-align: right;
+}
+
+/* 稳定商品卡片组件 */
+.item-name {
+  height: 48px; /* 固定高度，适应两行标题 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2; /* 标准属性 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.item-price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  height: 28px; /* 固定高度 */
+  line-height: 28px;
+  text-align: center;
+  white-space: nowrap; /* 防止价格换行 */
+  width: 100%; /* 确保宽度一致 */
+}
+
+/* 商品价格中的数字等宽显示 */
+.item-price .money-value {
+  min-width: auto; /* 重置最小宽度 */
+  font-variant-numeric: tabular-nums;
+}
+
+.item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 1.5rem;
+  margin-top: auto; /* 将控件推到卡片底部 */
+  padding-top: 1rem;
+  height: 50px; /* 固定高度 */
+}
+
+/* 美化重置按钮 */
+.reset-button {
+  background-color: #ff5252;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.reset-button:hover {
+  background-color: #ff1744;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.reset-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.reset-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.5s, height 0.5s, opacity 0.3s;
+}
+
+.reset-button:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: 0s;
+}
